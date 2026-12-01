@@ -1,0 +1,18 @@
+%%{init: {"flowchart": {"wrappingWidth": 300}}}%%
+flowchart TD
+  A["Codex<br>本机代码准备原文"] --> C["本机一次性 UTF-8 文件<br>SHA-256 前 16 位作为引用"]
+  B["ChatGPT<br>会话代码计算 + RDC write_file"] --> C
+  C --> D["stb / stb-rdc run --file DIGEST16"]
+  D --> E{"锁内校验摘要、格式、长度"}
+  E -->|"失败"| F["保留文件，不提交"]
+  E -->|"通过"| G{"删除文件成功？"}
+  G -->|"否"| F
+  G -->|"是"| H["Core 接收内存原文<br>授权、去重、任务状态机"]
+  H --> I["共享 tmux：目标 Shell 执行"]
+  I --> J["返回 job_id、状态与输出<br>结果不明先查原任务，不重放"]
+  classDef client fill:#e6f0ff,stroke:#4876ab,color:#15283d
+  classDef local fill:#e6f5eb,stroke:#42835a,color:#193a26
+  classDef stop fill:#fff0e6,stroke:#b57545,color:#4d2b15
+  class A,B client
+  class C,D,E,G,H,I,J local
+  class F stop
