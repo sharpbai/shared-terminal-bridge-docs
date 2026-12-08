@@ -137,3 +137,5 @@ python3 -c 'import json; print(json.dumps({"中文":"你好 世界","quote":"a\"
 - [STB v0.20.0](https://github.com/sharpbai/shared-terminal-bridge/releases/tag/v0.20.0) · [STB-RDC v0.6.0](https://github.com/sharpbai/shared-terminal-bridge-rdc/releases/tag/v0.6.0)。
 - [命令传输与重试](https://github.com/sharpbai/shared-terminal-bridge/blob/v0.20.0/docs/reference/command-transport.md) · [验证记录](https://github.com/sharpbai/shared-terminal-bridge/blob/v0.20.0/docs/validation/README.md)。
 - [系列目录](../README.md) · [第十二篇：任务接口与自发现](12-task-interface-and-discovery.md)。
+
+后续一次 Shell 标题序列导致真实结果丢失的问题，见 [第十四篇：终端输出不是日志](14-terminal-output-rendering.md)。本篇对少量回显噪声的判断仅代表当时已观察的情况。

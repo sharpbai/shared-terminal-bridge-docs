@@ -1,0 +1,12 @@
+%%{init: {"flowchart": {"wrappingWidth": 280}}}%%
+flowchart TD
+  A["tmux 原始有序事件<br>输出字节 + 事件序号"] --> B["原始控制路径<br>提示符、分页、人工中断"]
+  A --> C["任务展示路径<br>有界重放光标与覆盖"]
+  C --> D["逐个识别标题结束符<br>标题不吞掉真实结果"]
+  D --> E["回显边界 + 输出预算"]
+  E --> F["output_excerpt<br>给模型阅读的结果"]
+  B --> G["既有任务状态机<br>授权、完成、撤权"]
+  classDef raw fill:#e6f0ff,stroke:#4876ab,color:#15283d
+  classDef view fill:#e6f5eb,stroke:#42835a,color:#193a26
+  class A,B,G raw
+  class C,D,E,F view
